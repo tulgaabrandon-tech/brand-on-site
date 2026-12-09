@@ -173,7 +173,10 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
 
 # HOME
-logos = "".join(f'<img src="{im(l,0)[0]}" alt="{e(n)}" height="48" loading="lazy">' for n, l in CLIENTS)
+def logo_h(r):
+    # equal visual weight: wide wordmarks get shorter, compact marks taller
+    return max(26, min(70, round((6400 / r) ** 0.5)))
+logos = "".join(f'<img src="{im(l,0)[0] if l.startswith("http") else l}" alt="{e(n)}" style="height:{logo_h(r)}px;width:{round(logo_h(r)*r)}px" loading="lazy">' for n, l, r in CLIENTS)
 page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
  "Ulaanbaatar based creative house. Strategy-first branding, packaging, campaigns and content, built to be remembered.", f'''
 <section class="hero" style="background-image:url('{im(HERO_BG,0)[0]}')"><div class="container">
