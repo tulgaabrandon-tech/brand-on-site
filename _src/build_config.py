@@ -1,0 +1,15 @@
+S3 = "https://s3.amazonaws.com/webflow-prod-assets/65019d243848d613fb59e79a/"
+CDN = "https://cdn.prod.website-files.com/65019d243848d613fb59e7df/"
+CLIENTS = [S3 + x for x in [
+ "650295ef69553d37d6b57d3e_Logo-1.png","650295ef8d94b5a79153f91a_Logo-3.png","650295ef96ae11e0664d0bf4_Logo-2.png",
+ "650295ef3ed0ae8b6d46ffe9_Logo-4.png","65029666202da9cf0aad4afd_Logo-5.png","6502bb97d9992658b408cd71_Logo-12.png",
+ "6502b8ef3ed0ae8b6d6ca2ee_Logo-7.png","6502b8ef9f32800ab71d7a1b_Logo-6.png","6502b8ef5a2a96c905d7c993_Logo-8.png",
+ "6502b953e911682b427d476f_Logo-9.png","6502b9aead0e7c8b64ee236a_Logo-10.png","6502ba17eb0ca70960e72175_Logo-11.png"]]
+SERVICES = [
+ ("Branding", CDN+"6525157cb540019b8fa2c722_017-pencil.svg", "Strategy-led identities: logo, visual system and brand guidelines that hold up on every surface, from a business card to a billboard."),
+ ("Package design", CDN+"6525161d2fef3a860c1f1179_040-cardboard.svg", "Packaging that wins the shelf. Category research, structure, materials and print-ready artwork, all in one team."),
+ ("Social media", CDN+"6525154a155a9dcfecf65f5b_051-mobile%20phone.svg", "Always-on content and community management that keeps your brand present and recognizable in the feed."),
+ ("Video", CDN+"652514d7cde66887c8bcf3ee_070-video%20player.svg", "Concept, script, shoot and edit. Brand films, product stories and short-form video made for how people actually watch."),
+ ("Marketing & campaigns", CDN+"652513b9fce92e0d3f6267a8_056-line%20chart.svg", "Integrated campaigns built on one sharp idea, planned across channels and measured against real business goals."),
+ ("Product photography", CDN+"65251519fe3c96f540b5e2b8_057-photography.svg", "Studio and lifestyle product imagery, styled to your brand and ready for e-commerce, social and print."),
+]

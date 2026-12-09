@@ -1,0 +1,48 @@
+name: Optimize images and build site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "_src/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Download and shrink images
+        run: python3 _src/fetch_images.py
+
+      - name: Build pages
+        run: |
+          python3 _src/build.py /tmp/out
+          cp -r /tmp/out/. .
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Optimize images and rebuild site"
+            git push
+          fi

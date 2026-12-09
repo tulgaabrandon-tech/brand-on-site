@@ -3,6 +3,7 @@
 import json, os, sys, html, shutil, hashlib
 
 SRC = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, SRC)
 OUT = sys.argv[1]
 PREVIEW = "--preview" in sys.argv
 SITE = "https://brand-on.mn"
@@ -11,20 +12,21 @@ CDN = "https://cdn.prod.website-files.com/65019d243848d613fb59e7df/"
 LOGO = S3 + "67b9956bee80ecd2a17721fa_Logo-02.png"
 HERO_BG = S3 + "69f980c3bdcf3c0d2a2d354e_magnific_2921443778.png"
 OG = S3 + "6523945ffab9054d1ac853e3_Web-thumb.png"
-CLIENTS = [S3 + x for x in [
- "650295ef69553d37d6b57d3e_Logo-1.png","650295ef8d94b5a79153f91a_Logo-3.png","650295ef96ae11e0664d0bf4_Logo-2.png",
- "650295ef3ed0ae8b6d46ffe9_Logo-4.png","65029666202da9cf0aad4afd_Logo-5.png","6502bb97d9992658b408cd71_Logo-12.png",
- "6502b8ef3ed0ae8b6d6ca2ee_Logo-7.png","6502b8ef9f32800ab71d7a1b_Logo-6.png","6502b8ef5a2a96c905d7c993_Logo-8.png",
- "6502b953e911682b427d476f_Logo-9.png","6502b9aead0e7c8b64ee236a_Logo-10.png","6502ba17eb0ca70960e72175_Logo-11.png"]]
-SERVICES = [
- ("Branding", CDN+"6525157cb540019b8fa2c722_017-pencil.svg", "Strategy-led identities: logo, visual system and brand guidelines that hold up on every surface, from a business card to a billboard."),
- ("Package design", CDN+"6525161d2fef3a860c1f1179_040-cardboard.svg", "Packaging that wins the shelf. Category research, structure, materials and print-ready artwork, all in one team."),
- ("Social media", CDN+"6525154a155a9dcfecf65f5b_051-mobile%20phone.svg", "Always-on content and community management that keeps your brand present and recognizable in the feed."),
- ("Video", CDN+"652514d7cde66887c8bcf3ee_070-video%20player.svg", "Concept, script, shoot and edit. Brand films, product stories and short-form video made for how people actually watch."),
- ("Marketing & campaigns", CDN+"652513b9fce92e0d3f6267a8_056-line%20chart.svg", "Integrated campaigns built on one sharp idea, planned across channels and measured against real business goals."),
- ("Product photography", CDN+"65251519fe3c96f540b5e2b8_057-photography.svg", "Studio and lifestyle product imagery, styled to your brand and ready for e-commerce, social and print."),
-]
+from build_config import CLIENTS, SERVICES
 VER = hashlib.md5((open(os.path.join(SRC,"assets","site.css"),"rb").read()+open(os.path.join(SRC,"assets","site.js"),"rb").read())).hexdigest()[:8]
+_mp = os.path.join(SRC, "img-map.json")
+MAP = json.load(open(_mp)) if os.path.exists(_mp) else {}
+def im(u, depth, thumb=False):
+    """local optimized copy if available: (src, w, h)"""
+    m = MAP.get(u)
+    if not m: return u, None, None
+    if thumb and m.get("thumb"): return "../"*depth + m["thumb"], m.get("tw"), m.get("th")
+    return "../"*depth + m["full"], m.get("w"), m.get("h")
+def wh(w, h):
+    return f' width="{w}" height="{h}"' if w else ""
+def og_for(key):
+    m = MAP.get(key)
+    return SITE + "/" + m["full"] if m else OG
 PROJECTS = json.load(open(os.path.join(SRC, "projects.json")))
 for p in PROJECTS:
     for k in ("problem","solution","execution","result","short","name"):
@@ -49,7 +51,8 @@ def url(path, depth):
         rel = rel + "index.html" if (rel.endswith("/") or rel == "") else rel
     return rel or "./"
 
-def page(path, title, desc, body, active="", og_img=OG):
+def page(path, title, desc, body, active="", og_img=None):
+    og_img = og_img or og_for("__og__")
     depth = path.count("/")
     u = lambda p: url(p, depth)
     a = lambda k: ' aria-current="page"' if k == active else ""
@@ -80,7 +83,7 @@ def page(path, title, desc, body, active="", og_img=OG):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="container nav">
-<a class="brand" href="{u('')}" aria-label="BrandOn Creative House home"><span class="logo"><img src="{LOGO}" alt="BrandOn" width="3369" height="1187"></span></a>
+<a class="brand" href="{u('')}" aria-label="BrandOn Creative House home">{logo_html(depth, False)}</a>
 <div class="nav-right">
 <ul class="menu">
 <li><a href="{u('')}"{a('home')}>Home</a></li>
@@ -97,7 +100,7 @@ def page(path, title, desc, body, active="", og_img=OG):
     foot = f'''</main>
 <footer class="footer"><div class="container">
 <div class="f-top">
-<a href="{u('')}" aria-label="BrandOn home"><span class="logo f-logo"><img src="{LOGO}" alt="BrandOn" width="3369" height="1187" loading="lazy"></span></a>
+<a href="{u('')}" aria-label="BrandOn home">{logo_html(depth, True)}</a>
 <ul class="f-links">
 <li><a href="{u('about-us/')}">About</a></li><li><a href="{u('projects/')}">Work</a></li>
 <li><a href="{u('service/')}">Services</a></li><li><a href="{u('contact/')}">Contact</a></li>
@@ -114,6 +117,12 @@ def page(path, title, desc, body, active="", og_img=OG):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w").write(head + body.replace("{{", "").replace("}}", "") + foot)
 
+def logo_html(depth, footer):
+    m = MAP.get("__logo__")
+    if m:
+        return f'<img class="logo-img{" f-logo" if footer else ""}" src="{"../"*depth}{m["full"]}" alt="BrandOn" width="{m["w"]}" height="{m["h"]}"{" loading=\"lazy\"" if footer else ""}>'
+    return f'<span class="logo{" f-logo" if footer else ""}"><img src="{LOGO}" alt="BrandOn" width="3369" height="1187"></span>'
+
 def btn(href, label):
     return f'<a class="btn" href="{href}"><span class="arr">{ARROW}</span><span>{e(label)}</span></a>'
 
@@ -125,9 +134,18 @@ def cards(depth, items):
     for p in items:
         tags = "".join(f"<span>{e(t)}</span>" for t in p["tags"][:2])
         out.append(f'''<a class="card reveal" href="{url('projects/'+p['slug']+'/', depth)}" data-tags="{e('|'.join(p['tags']))}">
-<div class="img"><img src="{p['thumb']}" alt="{e(p['name'])}" loading="lazy" decoding="async" width="800" height="680"></div>
+<div class="img"><img src="{im(p['thumb'],depth,True)[0]}" alt="{e(p['name'])}" loading="lazy" decoding="async" width="800" height="680"></div>
 <div class="meta"><h3>{e(p['name'])}</h3><div class="tags">{tags}</div></div></a>''')
     return "\n".join(out)
+
+def strip():
+    items = []
+    for p in PROJECTS:
+        src_url = p["main"] if p["main"] != p["thumb"] else (p["gallery"][1] if len(p["gallery"]) > 1 else p["thumb"])
+        items.append(f'<a href="{url("projects/"+p["slug"]+"/",0)}" class="strip-item"><img src="{im(src_url,0,True)[0]}" alt="{e(p["name"])}" loading="lazy" decoding="async" height="300"><span>{e(p["name"])}</span></a>')
+    row = "".join(items)
+    hid = row.replace('class="strip-item"', 'class="strip-item" tabindex="-1" aria-hidden="true"')
+    return f'<section class="strip" aria-label="Recent work"><div class="strip-track">{row}{hid}</div></section>'
 
 def cta(depth):
     return f'''<section class="cta"><div class="container"><div class="cta-box reveal"><i class="c1"></i><i class="c2"></i>
@@ -145,23 +163,24 @@ def facts():
 <div class="fact"><b class="small">Young Spikes Mongolia</b><span>National winner</span></div>
 </div></div></section>'''
 
-def services_grid():
+def services_grid(depth=0):
     return '<div class="svc-grid">' + "".join(
-        f'<div class="svc reveal"><img src="{ic}" alt="" width="44" height="44" loading="lazy"><h3>{e(n)}</h3><p>{e(t)}</p></div>'
+        f'<div class="svc reveal"><img src="{im(ic,depth)[0]}" alt="" width="44" height="44" loading="lazy"><h3>{e(n)}</h3><p>{e(t)}</p></div>'
         for n, ic, t in SERVICES) + '</div>'
 
 if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
 
 # HOME
-logos = "".join(f'<img src="{l}" alt="Client logo" height="56" loading="lazy">' for l in CLIENTS)
+logos = "".join(f'<img src="{im(l,0)[0]}" alt="Client logo" height="56" loading="lazy">' for l in CLIENTS)
 page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
  "Ulaanbaatar based creative house. Strategy-first branding, packaging, campaigns and content, built to be remembered.", f'''
-<section class="hero" style="background-image:url('{HERO_BG}')"><div class="container">
+<section class="hero" style="background-image:url('{im(HERO_BG,0)[0]}')"><div class="container">
 <h1>Your partner<br>in <em class="accent">creativity.</em></h1>
 <p>BrandOn is an Ulaanbaatar creative house. Strategy-first branding, campaigns, and content, built to be remembered.</p>
 {btn(url('contact/',0),'Contact us')}
-</div><a class="scroll-down" href="#about">Scroll down</a></section>
+</div></section>
+{strip()}
 <section class="section" id="about"><div class="container about-grid">
 {head('Empowerment','Who we are')}
 <p class="reveal">Our team has represented Mongolia at Cannes Young Lions twice, in Design in 2023 and Media in 2026, and won Young Spikes at the national level. We bring that same level of thinking to every brand we build at home. After 200+ projects, our approach hasn't changed: sharp strategy, bold craft, and work that moves people.</p>
@@ -198,7 +217,7 @@ page("about-us/", "About | BrandOn Creative House",
 <div class="reveal"><h3>Cannes Young Lions 2023</h3><p>Represented Mongolia, Design</p></div>
 <div class="reveal"><h3>Young Spikes Mongolia</h3><p>National winner</p></div>
 </div></div></section>
-<section class="section"><div class="container">{head('Services','What we do')}{services_grid()}</div></section>
+<section class="section"><div class="container">{head('Services','What we do')}{services_grid(1)}</div></section>
 {cta(1)}
 ''', "about")
 
@@ -224,7 +243,7 @@ page("projects/", "Work | BrandOn Creative House",
 # CASE STUDIES
 for i, p in enumerate(PROJECTS):
     nxt = PROJECTS[(i + 1) % len(PROJECTS)]
-    gal = "".join(f'<img src="{g}" alt="{e(p["name"])} image {n+1}" loading="{"eager" if n<2 else "lazy"}" decoding="async">' for n, g in enumerate(p["gallery"]))
+    gal = "".join((lambda r: f'<img src="{r[0]}"{wh(r[1],r[2])} alt="{e(p["name"])} image {n+1}" loading="{"eager" if n<2 else "lazy"}" decoding="async">')(im(g,2)) for n, g in enumerate(p["gallery"]))
     link = f'<div><small>Link</small><a href="{e(p["link"])}" target="_blank" rel="noopener">Visit</a></div>' if p.get("link") and "brand-on.mn" not in p["link"] and "webflow.io" not in p["link"] else ""
     page(f"projects/{p['slug']}/", f"{p['name']} | BrandOn Creative House", p["short"], f'''
 <section class="cs-hero"><div class="container">
@@ -243,14 +262,14 @@ for i, p in enumerate(PROJECTS):
 <a class="next" href="{url('projects/'+nxt['slug']+'/', 2)}" style="margin-top:90px"><span><small>Next project</small><strong>{e(nxt['name'])}</strong></span><span class="btn"><span class="arr">{ARROW}</span></span></a>
 </div></section>
 {cta(2)}
-''', "work", og_img=p["thumb"])
+''', "work", og_img=og_for("__og__"+p["slug"]))
 
 # SERVICES
 page("service/", "Services | BrandOn Creative House",
  "Branding, package design, social media, video, campaigns and product photography for ambitious brands.", f'''
 <section class="page-hero"><div class="container"><h1>One team, every <em class="accent">touchpoint.</em></h1>
 <p>One team for identity, packaging, campaigns and content, so your brand looks and sounds like itself everywhere.</p></div></section>
-<section class="section" style="padding-top:50px"><div class="container">{services_grid()}</div></section>
+<section class="section" style="padding-top:50px"><div class="container">{services_grid(1)}</div></section>
 <section class="section"><div class="container">{head('Work','Recent projects')}<div class="grid">{cards(1, PROJECTS[:4])}</div>
 <div class="btn-wrap">{btn(url('projects/',1),'View all work')}</div></div></section>
 {cta(1)}
