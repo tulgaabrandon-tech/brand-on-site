@@ -12,7 +12,7 @@ CDN = "https://cdn.prod.website-files.com/65019d243848d613fb59e7df/"
 LOGO = S3 + "67b9956bee80ecd2a17721fa_Logo-02.png"
 HERO_BG = S3 + "69f980c3bdcf3c0d2a2d354e_magnific_2921443778.png"
 OG = S3 + "6523945ffab9054d1ac853e3_Web-thumb.png"
-from build_config import CLIENTS, SERVICES
+from build_config import CLIENTS, SERVICES, ANALYTICS_TOKEN
 VER = hashlib.md5((open(os.path.join(SRC,"assets","site.css"),"rb").read()+open(os.path.join(SRC,"assets","site.js"),"rb").read())).hexdigest()[:8]
 _mp = os.path.join(SRC, "img-map.json")
 MAP = json.load(open(_mp)) if os.path.exists(_mp) else {}
@@ -110,6 +110,7 @@ def page(path, title, desc, body, active="", og_img=None):
 <div class="f-bottom"><span>Copyright © 2026 BrandOn Creative House. All rights reserved.</span><span>401, MSN Building, Mahatma Gandhi St, 15th Khoroo, Khan-Uul District, Ulaanbaatar</span></div>
 </div></footer>
 <script src="{'../'*depth}assets/site.js?v={VER}" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{ANALYTICS_TOKEN}"}}'></script>
 </body>
 </html>
 '''

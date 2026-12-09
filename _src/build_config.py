@@ -13,3 +13,4 @@ SERVICES = [
  ("Marketing & campaigns", CDN+"652513b9fce92e0d3f6267a8_056-line%20chart.svg", "Integrated campaigns built on one sharp idea, planned across channels and measured against real business goals."),
  ("Product photography", CDN+"65251519fe3c96f540b5e2b8_057-photography.svg", "Studio and lifestyle product imagery, styled to your brand and ready for e-commerce, social and print."),
 ]
+ANALYTICS_TOKEN = "0d010f5ebae64ed39301fbbd85f5a7f7"  # Cloudflare Web Analytics
