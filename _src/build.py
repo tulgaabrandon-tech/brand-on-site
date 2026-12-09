@@ -118,7 +118,7 @@ def btn(href, label):
     return f'<a class="btn" href="{href}"><span class="arr">{ARROW}</span><span>{e(label)}</span></a>'
 
 def head(pill, title, cls=""):
-    return f'<div class="sec-head reveal {cls}"><span class="pill">{e(pill)}</span><h2>{e(title)}</h2></div>'
+    return f'<div class="sec-head reveal {cls}"><h2>{e(title)}</h2></div>'
 
 def cards(depth, items):
     out = []
@@ -131,7 +131,7 @@ def cards(depth, items):
 
 def cta(depth):
     return f'''<section class="cta"><div class="container"><div class="cta-box reveal"><i class="c1"></i><i class="c2"></i>
-<div><h2>Let's build something people remember.</h2><p>Tell us about your brand. We reply within one working day.</p>{btn(url('contact/', depth), 'Start a project')}</div>
+<div><h2>Let's build something people remember.</h2><p>Tell us about your brand and what you need.</p>{btn(url('contact/', depth), 'Start a project')}</div>
 <div class="contact-list">
 <div><h4>Ulaanbaatar</h4><a href="https://maps.app.goo.gl/BxFt51N5rtGvTfmh9" target="_blank" rel="noopener">510, San Apartment, 47B, Ankara street, Chingeltei</a></div>
 <div><h4><a href="tel:+97699075821">(+976) 9907 5821</a></h4><a href="mailto:contact@brand-on.mn">contact@brand-on.mn</a>{SOCIALS}</div>
@@ -139,9 +139,9 @@ def cta(depth):
 
 def facts():
     return '''<section class="section"><div class="container"><div class="facts reveal">
-<div class="fact"><b>100+</b><span>Projects completed</span></div>
-<div class="fact"><b>07</b><span>Years of experience</span></div>
-<div class="fact"><b>200+</b><span>Happy customers</span></div>
+<div class="fact"><b>200+</b><span>Projects completed</span></div>
+<div class="fact"><b>7</b><span>Years of experience</span></div>
+<div class="fact"><b>100+</b><span>Brands</span></div>
 <div class="fact"><b class="small">Young Spikes Mongolia</b><span>National winner</span></div>
 </div></div></section>'''
 
@@ -164,7 +164,7 @@ page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
 </div><a class="scroll-down" href="#about">Scroll down</a></section>
 <section class="section" id="about"><div class="container about-grid">
 {head('Empowerment','Who we are')}
-<p class="reveal">We're a Mongolian creative house working to an international standard. Our team has represented Mongolia at Cannes Young Lions twice, in Design in 2023 and Media in 2026, and won Young Spikes at the national level. We bring that same level of thinking to every brand we build at home. After 100+ projects, our approach hasn't changed: sharp strategy, bold craft, and work that moves people.</p>
+<p class="reveal">Our team has represented Mongolia at Cannes Young Lions twice, in Design in 2023 and Media in 2026, and won Young Spikes at the national level. We bring that same level of thinking to every brand we build at home. After 200+ projects, our approach hasn't changed: sharp strategy, bold craft, and work that moves people.</p>
 </div></section>
 {facts()}
 <section class="section"><div class="container">
@@ -184,16 +184,15 @@ page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
 
 # ABOUT
 page("about-us/", "About | BrandOn Creative House",
- "Meet the Ulaanbaatar creative house behind 100+ brand projects across Mongolia.", f'''
-<section class="page-hero"><div class="container"><span class="pill">About</span><h1 style="margin-top:16px">Seven years,<br>one <em class="accent">standard.</em></h1></div></section>
+ "Meet the Ulaanbaatar creative house behind 200+ projects for 100+ brands across Mongolia.", f'''
+<section class="page-hero"><div class="container"><h1>Seven years,<br>one <em class="accent">standard.</em></h1></div></section>
 <section class="section" style="padding-top:40px"><div class="container story">
-<p class="reveal">BrandOn started in Ulaanbaatar with a simple belief: Mongolian brands deserve world-class creative. Seven years and more than a hundred projects later, that belief hasn't changed.</p>
+<p class="reveal">BrandOn started in Ulaanbaatar with a simple belief: Mongolian brands deserve world-class creative. Seven years and more than two hundred projects later, that belief hasn't changed.</p>
 <p class="reveal">We work strategy first. Every identity, campaign, and piece of content starts with a sharp answer to one question: what should this brand mean to people? Craft carries the answer the rest of the way.</p>
 <p class="reveal">The work has taken us from national dairy shelves to the international stage, and we hold everything we make to the same standard we compete at.</p>
 </div></section>
-{facts()}
 <section class="section"><div class="container">
-{head('Recognition','On the international stage')}
+{head('Recognition','Recognition')}
 <div class="recog">
 <div class="reveal"><h3>Cannes Young Lions 2026</h3><p>Represented Mongolia, Media</p></div>
 <div class="reveal"><h3>Cannes Young Lions 2023</h3><p>Represented Mongolia, Design</p></div>
@@ -213,7 +212,7 @@ alltags = [t for t in order if t in alltags]
 filt = '<button aria-pressed="true" data-tag="all">All</button>' + "".join(f'<button aria-pressed="false" data-tag="{e(t)}">{e(t)}</button>' for t in alltags)
 page("projects/", "Work | BrandOn Creative House",
  "Selected work from BrandOn: branding, packaging, and campaign projects.", f'''
-<section class="page-hero"><div class="container"><span class="pill">Work</span><h1 style="margin-top:16px">Selected <em class="accent">projects.</em></h1>
+<section class="page-hero"><div class="container"><h1>Selected <em class="accent">projects.</em></h1>
 <p>Identities, packaging, campaigns and content for brands across Mongolia.</p></div></section>
 <section class="section" style="padding-top:50px"><div class="container">
 <div class="filters" role="group" aria-label="Filter projects">{filt}</div>
@@ -229,8 +228,7 @@ for i, p in enumerate(PROJECTS):
     link = f'<div><small>Link</small><a href="{e(p["link"])}" target="_blank" rel="noopener">Visit</a></div>' if p.get("link") and "brand-on.mn" not in p["link"] and "webflow.io" not in p["link"] else ""
     page(f"projects/{p['slug']}/", f"{p['name']} | BrandOn Creative House", p["short"], f'''
 <section class="cs-hero"><div class="container">
-<span class="pill">{e(' / '.join(p['tags']))}</span>
-<h1 style="margin-top:18px">{e(p['name'])}</h1>
+<h1>{e(p['name'])}</h1>
 <p class="lead">{e(p['short'])}</p>
 <div class="cs-info"><div><small>Client</small><span>{e(p['client'])}</span></div><div><small>Year</small><span>{e(p['year'])}</span></div><div><small>Services</small><span>{e(', '.join(p['tags']))}</span></div>{link}</div>
 </div></section>
@@ -250,7 +248,7 @@ for i, p in enumerate(PROJECTS):
 # SERVICES
 page("service/", "Services | BrandOn Creative House",
  "Branding, package design, social media, video, campaigns and product photography for ambitious brands.", f'''
-<section class="page-hero"><div class="container"><span class="pill">Services</span><h1 style="margin-top:16px">Strategy to <em class="accent">shelf.</em></h1>
+<section class="page-hero"><div class="container"><h1>One team, every <em class="accent">touchpoint.</em></h1>
 <p>One team for identity, packaging, campaigns and content, so your brand looks and sounds like itself everywhere.</p></div></section>
 <section class="section" style="padding-top:50px"><div class="container">{services_grid()}</div></section>
 <section class="section"><div class="container">{head('Work','Recent projects')}<div class="grid">{cards(1, PROJECTS[:4])}</div>
@@ -261,8 +259,8 @@ page("service/", "Services | BrandOn Creative House",
 # CONTACT
 page("contact/", "Contact | BrandOn Creative House",
  "Start a project with BrandOn. Get in touch with our Ulaanbaatar studio.", f'''
-<section class="page-hero"><div class="container"><span class="pill">Contact</span><h1 style="margin-top:16px">Let's <em class="accent">talk.</em></h1>
-<p>Tell us about your brand and what you need. We reply within one working day.</p></div></section>
+<section class="page-hero"><div class="container"><h1>Let's <em class="accent">talk.</em></h1>
+<p>Tell us about your brand and what you need.</p></div></section>
 <section class="section" style="padding-top:50px"><div class="container"><div class="cta-box" style="align-items:start"><i class="c1"></i><i class="c2"></i>
 <form class="form" action="https://formsubmit.co/contact@brand-on.mn" method="POST">
 <input type="hidden" name="_subject" value="New project inquiry from brand-on.mn">
@@ -296,6 +294,9 @@ p404 = os.path.join(OUT, "404.html")
 s = open(p404).read().replace('href="./', 'href="/').replace('src="assets/', 'src="/assets/').replace('href="assets/', 'href="/assets/')
 s = s.replace('href="about-us/', 'href="/about-us/').replace('href="projects/', 'href="/projects/').replace('href="service/', 'href="/service/').replace('href="contact/', 'href="/contact/')
 open(p404, "w").write(s)
+
+red=os.path.join(OUT,'projects','lanima'); os.makedirs(red,exist_ok=True)
+open(os.path.join(red,'index.html'),'w').write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Wettrust | BrandOn Creative House</title><link rel="canonical" href="'+SITE+'/projects/wettrust/"><meta http-equiv="refresh" content="0; url=../wettrust/"></head><body><a href="../wettrust/">Wettrust</a></body></html>')
 
 if not PREVIEW:
     open(os.path.join(OUT, "CNAME"), "w").write("brand-on.mn\n")
