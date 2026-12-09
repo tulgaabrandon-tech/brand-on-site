@@ -68,7 +68,9 @@ def page(path, title, desc, body, active="", og_img=OG):
 <meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="{LOGO}">
+<link rel="icon" type="image/png" sizes="64x64" href="{'../'*depth}assets/favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{'../'*depth}assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{'../'*depth}assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Be+Vietnam+Pro:wght@300;400;700;800;900&display=swap">
@@ -77,7 +79,7 @@ def page(path, title, desc, body, active="", og_img=OG):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="header"><div class="container nav">
-<a class="brand" href="{u('')}" aria-label="BrandOn Creative House home"><img src="{LOGO}" alt="BrandOn" width="120" height="34"></a>
+<a class="brand" href="{u('')}" aria-label="BrandOn Creative House home"><span class="logo"><img src="{LOGO}" alt="BrandOn" width="3369" height="1187"></span></a>
 <div class="nav-right">
 <ul class="menu">
 <li><a href="{u('')}"{a('home')}>Home</a></li>
@@ -94,7 +96,7 @@ def page(path, title, desc, body, active="", og_img=OG):
     foot = f'''</main>
 <footer class="footer"><div class="container">
 <div class="f-top">
-<a href="{u('')}"><img src="{LOGO}" alt="BrandOn" width="106" height="30" loading="lazy"></a>
+<a href="{u('')}" aria-label="BrandOn home"><span class="logo f-logo"><img src="{LOGO}" alt="BrandOn" width="3369" height="1187" loading="lazy"></span></a>
 <ul class="f-links">
 <li><a href="{u('about-us/')}">About</a></li><li><a href="{u('projects/')}">Work</a></li>
 <li><a href="{u('service/')}">Services</a></li><li><a href="{u('contact/')}">Contact</a></li>

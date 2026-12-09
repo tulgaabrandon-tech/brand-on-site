@@ -14,7 +14,10 @@ p{margin:0 0 1em}
 .header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 .header.scrolled{background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:#1c1c1c}
 .nav{display:flex;align-items:center;justify-content:space-between;height:88px}
-.brand img{height:34px;width:auto}
+.logo{--h:44px;display:block;position:relative;overflow:hidden;height:var(--h);width:calc(var(--h)*3.706)}
+.logo img{position:absolute;max-width:none;height:calc(var(--h)*1.6625);width:auto;left:calc(var(--h)*-.4944);top:calc(var(--h)*-.3305)}
+.f-logo{--h:40px}
+@media(max-width:600px){.logo{--h:36px}.f-logo{--h:34px}}
 .menu{display:flex;align-items:center;gap:44px;list-style:none;margin:0;padding:0}
 .menu a{text-decoration:none;color:var(--white);font-size:15px;font-weight:400;opacity:.75;transition:opacity .2s}
 .menu a:hover,.menu a[aria-current]{opacity:1}
@@ -170,7 +173,6 @@ p{margin:0 0 1em}
 /* footer */
 .footer{padding:60px 0 40px;border-top:1px solid #1a1a1a}
 .f-top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.f-top img{height:30px;width:auto}
 .f-links{display:flex;gap:28px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .f-links a{text-decoration:none;font-size:15px}.f-links a:hover{color:#fff}
 .f-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid #1a1a1a;font-size:13px}
