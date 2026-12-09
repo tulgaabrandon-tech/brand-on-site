@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site generator for brand-on.mn. Usage: build.py OUTDIR [--preview]"""
-import json, os, sys, html, shutil
+import json, os, sys, html, shutil, hashlib
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1]
@@ -24,6 +24,7 @@ SERVICES = [
  ("Marketing & campaigns", CDN+"652513b9fce92e0d3f6267a8_056-line%20chart.svg", "Integrated campaigns built on one sharp idea, planned across channels and measured against real business goals."),
  ("Product photography", CDN+"65251519fe3c96f540b5e2b8_057-photography.svg", "Studio and lifestyle product imagery, styled to your brand and ready for e-commerce, social and print."),
 ]
+VER = hashlib.md5((open(os.path.join(SRC,"assets","site.css"),"rb").read()+open(os.path.join(SRC,"assets","site.js"),"rb").read())).hexdigest()[:8]
 PROJECTS = json.load(open(os.path.join(SRC, "projects.json")))
 for p in PROJECTS:
     for k in ("problem","solution","execution","result","short","name"):
@@ -74,7 +75,7 @@ def page(path, title, desc, body, active="", og_img=OG):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Be+Vietnam+Pro:wght@300;400;700;800;900&display=swap">
-<link rel="stylesheet" href="{'../'*depth}assets/site.css">
+<link rel="stylesheet" href="{'../'*depth}assets/site.css?v={VER}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,7 +106,7 @@ def page(path, title, desc, body, active="", og_img=OG):
 </div>
 <div class="f-bottom"><span>Copyright © 2026 BrandOn Creative House. All rights reserved.</span><span>510, San Apartment, 47B, Ankara street, Chingeltei, Ulaanbaatar</span></div>
 </div></footer>
-<script src="{'../'*depth}assets/site.js" defer></script>
+<script src="{'../'*depth}assets/site.js?v={VER}" defer></script>
 </body>
 </html>
 '''
