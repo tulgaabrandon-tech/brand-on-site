@@ -176,7 +176,7 @@ shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
 def logo_h(r):
     # equal visual weight: wide wordmarks get shorter, compact marks taller
     return max(26, min(70, round((6400 / r) ** 0.5)))
-logos = "".join(f'<img src="{im(l,0)[0] if l.startswith("http") else l}" alt="{e(n)}" style="height:{logo_h(r)}px;width:{round(logo_h(r)*r)}px" loading="lazy">' for n, l, r in CLIENTS)
+logos = "".join(f'<img src="{im(c[1],0)[0] if c[1].startswith("http") else c[1]}" alt="{e(c[0])}"{" class=\"tones\"" if len(c) > 3 else ""} style="height:{logo_h(c[2])}px;width:{round(logo_h(c[2])*c[2])}px" loading="lazy">' for c in CLIENTS)
 page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
  "Ulaanbaatar based creative house. Strategy-first branding, packaging, campaigns and content, built to be remembered.", f'''
 <section class="hero" style="background-image:url('{im(HERO_BG,0)[0]}')"><div class="container">

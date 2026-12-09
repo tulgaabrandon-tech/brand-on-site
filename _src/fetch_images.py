@@ -76,7 +76,8 @@ for p in projects:
     process(p["main"], thumb=True)
     for g in p["gallery"]:
         process(g)
-for _, u, _ in cfg.CLIENTS:
+for c in cfg.CLIENTS:
+    u = c[1]
     if u.startswith("http"):
         process(u, max_side=400)
 for _, u, _ in cfg.SERVICES:

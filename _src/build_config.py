@@ -10,10 +10,14 @@ CLIENTS = [
  ("APU Dairy", "img/logos/apu-dairy.png", 3.35),
  ("Milkman", "img/logos/milkman.png", 1.65),
  ("Vidan", "img/logos/vidan.png", 4.95),
- ("Pinuta", "img/logos/pinuta.png", 4.22),
+ ("Pinuta", "img/logos/pinuta.png", 4.23),
  ("Dorvon Olzii", "img/logos/dorvon-olzii.png", 6.52),
  ("Mongolian Marketing Association", "img/logos/mmh.png", 4.22),
+ ("Shargaljuut", "img/logos/shargaljuut.png", 1.70),
+ ("Owolovo", "img/logos/owolovo.png", 4.90),
+ ("Black Energy", "img/logos/black-energy.png", 2.61, "tones"),
 ]
+# add "tones" as a 4th value to keep a logo's grey shades instead of flat white
 # Tight viewBox for SVG logos that ship with empty space around them
 LOGO_VIEWBOX = {
  "https://webstatic.mobicom.mn/content/mcommerce/uploads/white_text.svg": "83.8 37.6 461.7 240.9",
