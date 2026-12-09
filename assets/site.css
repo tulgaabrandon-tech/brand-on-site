@@ -93,10 +93,10 @@ p{margin:0 0 1em}
 .card[hidden]{display:none}
 
 /* clients marquee */
-.marquee{overflow:hidden;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;padding:34px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.marquee .track{display:flex;align-items:center;gap:72px;width:max-content;animation:slide 40s linear infinite}
+.marquee{overflow:hidden;border-top:1px solid #1a1a1a;border-bottom:1px solid #1a1a1a;padding:44px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marquee .track{display:flex;align-items:center;gap:112px;width:max-content;animation:slide 60s linear infinite}
 .marquee:hover .track{animation-play-state:paused}
-.marquee img{object-fit:contain;filter:brightness(0) invert(1);opacity:.8;transition:opacity .2s}
+.marquee img{object-fit:contain;filter:brightness(0) invert(1);opacity:.72;transition:opacity .2s}
 .marquee img:hover{opacity:1}
 .marquee img.tones{filter:grayscale(1)}
 @keyframes slide{to{transform:translateX(-50%)}}
@@ -202,3 +202,4 @@ p{margin:0 0 1em}
 .strip-item span{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;font-weight:400;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:30px;backdrop-filter:blur(6px);opacity:0;transform:translateY(6px);transition:all .3s}
 .strip-item:hover span,.strip-item:focus span{opacity:1;transform:none}
 @media(hover:none){.strip-item span{opacity:1;transform:none}}
+@media(max-width:600px){.marquee{padding:32px 0}.marquee .track{gap:56px}.marquee img{transform:scale(.82)}}
