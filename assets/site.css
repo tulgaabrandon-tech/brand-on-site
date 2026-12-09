@@ -98,6 +98,7 @@ p{margin:0 0 1em}
 .marquee:hover .track{animation-play-state:paused}
 .marquee img{object-fit:contain;filter:brightness(0) invert(1);opacity:.8;transition:opacity .2s}
 .marquee img:hover{opacity:1}
+.marquee img.tones{filter:grayscale(1)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 /* services */
