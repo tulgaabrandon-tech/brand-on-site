@@ -184,3 +184,20 @@ p{margin:0 0 1em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 .notfound{min-height:80vh;display:grid;place-content:center;text-align:center}
 .notfound h1{font-size:clamp(100px,20vw,220px)}
+
+/* logo image (optimized local copy) */
+.logo-img{height:44px;width:auto}
+.logo-img.f-logo{height:40px}
+@media(max-width:600px){.logo-img{height:36px}.logo-img.f-logo{height:34px}}
+
+/* recent work strip under hero */
+.hero{padding-bottom:clamp(70px,9vw,120px)}
+.strip{overflow:hidden;padding:0 0 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.strip-track{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+.strip-item{position:relative;display:block;flex:0 0 auto;height:clamp(200px,24vw,300px);border-radius:16px;overflow:hidden;background:#111;text-decoration:none}
+.strip-item img{height:100%;width:auto;max-width:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.strip-item:hover img{transform:scale(1.04)}
+.strip-item span{position:absolute;left:14px;bottom:12px;color:#fff;font-size:14px;font-weight:400;background:rgba(0,0,0,.55);padding:4px 12px;border-radius:30px;backdrop-filter:blur(6px);opacity:0;transform:translateY(6px);transition:all .3s}
+.strip-item:hover span,.strip-item:focus span{opacity:1;transform:none}
+@media(hover:none){.strip-item span{opacity:1;transform:none}}
