@@ -104,7 +104,7 @@ def page(path, title, desc, body, active="", og_img=OG):
 </ul>
 {SOCIALS}
 </div>
-<div class="f-bottom"><span>Copyright © 2026 BrandOn Creative House. All rights reserved.</span><span>510, San Apartment, 47B, Ankara street, Chingeltei, Ulaanbaatar</span></div>
+<div class="f-bottom"><span>Copyright © 2026 BrandOn Creative House. All rights reserved.</span><span>401, MSN Building, Mahatma Gandhi St, 15th Khoroo, Khan-Uul District, Ulaanbaatar</span></div>
 </div></footer>
 <script src="{'../'*depth}assets/site.js?v={VER}" defer></script>
 </body>
@@ -133,7 +133,7 @@ def cta(depth):
     return f'''<section class="cta"><div class="container"><div class="cta-box reveal"><i class="c1"></i><i class="c2"></i>
 <div><h2>Let's build something people remember.</h2><p>Tell us about your brand and what you need.</p>{btn(url('contact/', depth), 'Start a project')}</div>
 <div class="contact-list">
-<div><h4>Ulaanbaatar</h4><a href="https://maps.app.goo.gl/BxFt51N5rtGvTfmh9" target="_blank" rel="noopener">510, San Apartment, 47B, Ankara street, Chingeltei</a></div>
+<div><h4>Ulaanbaatar</h4><a href="https://www.google.com/maps/search/?api=1&amp;query=MSN%20Building%2C%20Mahatma%20Gandhi%20Street%2C%20Khan-Uul%2C%20Ulaanbaatar" target="_blank" rel="noopener">401, MSN Building, Mahatma Gandhi St, 15th Khoroo, Khan-Uul District</a></div>
 <div><h4><a href="tel:+97699075821">(+976) 9907 5821</a></h4><a href="mailto:contact@brand-on.mn">contact@brand-on.mn</a>{SOCIALS}</div>
 </div></div></div></section>'''
 
@@ -275,7 +275,7 @@ page("contact/", "Contact | BrandOn Creative House",
 <p id="sent" style="display:none;color:#fff">Thank you. Your message is on its way, we'll be in touch soon.</p>
 </form>
 <div class="contact-list" style="grid-template-columns:1fr">
-<div><h4>Studio</h4><a href="https://maps.app.goo.gl/BxFt51N5rtGvTfmh9" target="_blank" rel="noopener">510, San Apartment, 47B, Ankara street, Chingeltei, Ulaanbaatar</a></div>
+<div><h4>Studio</h4><a href="https://www.google.com/maps/search/?api=1&amp;query=MSN%20Building%2C%20Mahatma%20Gandhi%20Street%2C%20Khan-Uul%2C%20Ulaanbaatar" target="_blank" rel="noopener">401, MSN Building, Mahatma Gandhi St, 15th Khoroo, Khan-Uul District, Ulaanbaatar</a></div>
 <div><h4>Phone</h4><a href="tel:+97699075821">(+976) 9907 5821</a></div>
 <div><h4>Email</h4><a href="mailto:contact@brand-on.mn">contact@brand-on.mn</a></div>
 <div><h4>Follow</h4>{SOCIALS}</div>
