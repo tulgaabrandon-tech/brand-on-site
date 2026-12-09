@@ -49,7 +49,14 @@ def process(url, thumb=False, max_side=FULL_MAX):
         print("SKIP", url, ex); return
     k = key(url)
     if url.lower().endswith(".svg"):
-        p = f"img/{k}.svg"; open(os.path.join(ROOT, p), "wb").write(raw)
+        txt = raw.decode("utf-8", "ignore")
+        vb = getattr(cfg, "LOGO_VIEWBOX", {}).get(url)
+        if vb:
+            import re
+            txt = re.sub(r'viewBox="[^"]*"', f'viewBox="{vb}"', txt, count=1)
+            txt = re.sub(r'(<svg[^>]*?)\s(width|height)="[^"]*"', r'\1', txt, count=1)
+            txt = re.sub(r'(<svg[^>]*?)\s(width|height)="[^"]*"', r'\1', txt, count=1)
+        p = f"img/{k}.svg"; open(os.path.join(ROOT, p), "w").write(txt)
         mp[url] = {"full": p}; return
     im = Image.open(io.BytesIO(raw)); im = ImageOps.exif_transpose(im)
     im.thumbnail((max_side, max_side), Image.LANCZOS)
@@ -69,7 +76,7 @@ for p in projects:
     process(p["main"], thumb=True)
     for g in p["gallery"]:
         process(g)
-for u in cfg.CLIENTS:
+for _, u in cfg.CLIENTS:
     process(u, max_side=400)
 for _, u, _ in cfg.SERVICES:
     process(u)

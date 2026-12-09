@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site generator for brand-on.mn. Usage: build.py OUTDIR [--preview]"""
-import json, os, sys, html, shutil, hashlib
+import json, os, re, sys, html, shutil, hashlib
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, SRC)
@@ -173,7 +173,7 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
 
 # HOME
-logos = "".join(f'<img src="{im(l,0)[0]}" alt="Client logo" height="56" loading="lazy">' for l in CLIENTS)
+logos = "".join(f'<img src="{im(l,0)[0]}" alt="{e(n)}" height="48" loading="lazy">' for n, l in CLIENTS)
 page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
  "Ulaanbaatar based creative house. Strategy-first branding, packaging, campaigns and content, built to be remembered.", f'''
 <section class="hero" style="background-image:url('{im(HERO_BG,0)[0]}')"><div class="container">
@@ -193,7 +193,7 @@ page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
 <div class="btn-wrap">{btn(url('projects/',0),'View all work')}</div>
 </div></section>
 <section class="section"><div class="container">{head('Trusted partners','Our customers','center')}</div>
-<div class="marquee" aria-label="Client logos"><div class="track">{logos}{logos.replace('alt="Client logo"','alt="" aria-hidden="true"')}</div></div></section>
+<div class="marquee" aria-label="Client logos"><div class="track">{logos}{re.sub(r'alt="[^"]*"', 'alt="" aria-hidden="true"', logos)}</div></div></section>
 <section class="section"><div class="container">
 {head('What we do','Our services')}
 <p class="svc-intro reveal">From brand identity to packaging, campaigns, and content. One team that takes ideas from strategy to shelf.</p>
