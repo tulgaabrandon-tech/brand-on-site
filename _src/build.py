@@ -12,7 +12,7 @@ CDN = "https://cdn.prod.website-files.com/65019d243848d613fb59e7df/"
 LOGO = S3 + "67b9956bee80ecd2a17721fa_Logo-02.png"
 HERO_BG = S3 + "69f980c3bdcf3c0d2a2d354e_magnific_2921443778.png"
 OG = S3 + "6523945ffab9054d1ac853e3_Web-thumb.png"
-from build_config import CLIENTS, SERVICES, ANALYTICS_TOKEN
+from build_config import CLIENTS, SERVICES, ANALYTICS_TOKEN, LOGO_DENSITY
 VER = hashlib.md5((open(os.path.join(SRC,"assets","site.css"),"rb").read()+open(os.path.join(SRC,"assets","site.js"),"rb").read())).hexdigest()[:8]
 _mp = os.path.join(SRC, "img-map.json")
 MAP = json.load(open(_mp)) if os.path.exists(_mp) else {}
@@ -173,10 +173,17 @@ if os.path.exists(OUT): shutil.rmtree(OUT)
 shutil.copytree(os.path.join(SRC, "assets"), os.path.join(OUT, "assets"))
 
 # HOME
-def logo_h(r):
-    # equal visual weight: wide wordmarks get shorter, compact marks taller
-    return max(26, min(70, round((6400 / r) ** 0.5)))
-logos = "".join(f'<img src="{im(c[1],0)[0] if c[1].startswith("http") else c[1]}" alt="{e(c[0])}"{" class=\"tones\"" if len(c) > 3 else ""} style="height:{logo_h(c[2])}px;width:{round(logo_h(c[2])*c[2])}px" loading="lazy">' for c in CLIENTS)
+def logo_size(name, r):
+    """Visual weight rule: each logo gets the same weight, where weight is the
+    geometric mean of its box area and its ink area (box area x fill share).
+    Dense, solid marks shrink; light, thin ones grow. Then clamp for sanity."""
+    A, d_ref = 3800, 0.32
+    d = LOGO_DENSITY.get(name, d_ref)
+    h = (A / (r * (d / d_ref) ** 0.5)) ** 0.5
+    h = max(22, min(56, h)); w = h * r
+    if w > 190: w = 190; h = w / r
+    return round(h), round(w)
+logos = "".join(f'<img src="{im(c[1],0)[0] if c[1].startswith("http") else c[1]}" alt="{e(c[0])}"{" class=\"tones\"" if len(c) > 3 else ""} style="height:{logo_size(c[0],c[2])[0]}px;width:{logo_size(c[0],c[2])[1]}px" loading="lazy">' for c in CLIENTS)
 page("", "BrandOn Creative House | Branding agency in Ulaanbaatar",
  "Ulaanbaatar based creative house. Strategy-first branding, packaging, campaigns and content, built to be remembered.", f'''
 <section class="hero" style="background-image:url('{im(HERO_BG,0)[0]}')"><div class="container">

@@ -32,3 +32,11 @@ SERVICES = [
  ("Product photography", CDN+"65251519fe3c96f540b5e2b8_057-photography.svg", "Studio and lifestyle product imagery, styled to your brand and ready for e-commerce, social and print."),
 ]
 ANALYTICS_TOKEN = "0d010f5ebae64ed39301fbbd85f5a7f7"  # Cloudflare Web Analytics
+
+# Share of each logo's box that is actually filled ("ink"), measured from the files.
+# Used to give every logo the same visual weight. Re-measure when adding a logo.
+LOGO_DENSITY = {
+ "APU Dairy": 0.22, "Black Energy": 0.504, "Dorvon Olzii": 0.293, "Milkman": 0.601,
+ "Mobicom": 0.33, "Mongolian Marketing Association": 0.184, "Owolovo": 0.206, "Pinuta": 0.45,
+ "Pizza Hut": 0.435, "Shargaljuut": 0.176, "Ulaanbaatar Coffee": 0.218, "Unitel": 0.322, "Vidan": 0.621,
+}
